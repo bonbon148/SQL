@@ -1,19 +1,19 @@
 -- SQLQuery1 - INSERT.sq
 USE P_418_DDL_ALL_IN_ONE;
 
---INSERT Directions
---		(direction_id, direction_name)
---VALUES  (1, N'Разработка программного обеспечения'),
---		(2, N'Сетевые технологии и системное администрирование'),		
---		(3, N'Компьютерная графика и дизайн'),
---		(4, N'Разработка настольных приложений'),
---		(5, N'C++ разработка'),
---		(6, N'Java development'),
---		(7, N'Разработка мобильных приложений'),
---		(8, N'Game Dev')
---;
+INSERT Directions
+		(direction_id, direction_name)
+VALUES  (1, N'Разработка программного обеспечения'),
+		(2, N'Сетевые технологии и системное администрирование'),		
+		(3, N'Компьютерная графика и дизайн'),
+		(4, N'Разработка настольных приложений'),
+		(5, N'C++ разработка'),
+		(6, N'Java development'),
+		(7, N'Разработка мобильных приложений'),
+		(8, N'Game Dev')
+;
 
---SELECT * FROM Directions;
+SELECT * FROM Directions;
 
 INSERT Groups
 		(group_name, [start_date], start_time, learning_days, direction)
@@ -28,3 +28,8 @@ VALUES
 ;	
 
 SELECT * FROM Groups;
+
+
+
+
+
