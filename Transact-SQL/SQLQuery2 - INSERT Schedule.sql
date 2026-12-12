@@ -1,4 +1,4 @@
--- SQLQuery1 - INSERT Schedule.sql
+-- SQLQuery2 - INSERT Schedule.sql
 SET DATEFIRST 1;
 USE P_418_Import
 
