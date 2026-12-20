@@ -1,5 +1,4 @@
 -- SQLQuery2 - GetNextLearningDate DEBUG.sql
---SQLQuery2 - GetNextLearningDate	DEBUG
 SET DATEFIRST 1;
 USE P_418_Import;
 GO
@@ -21,6 +20,7 @@ BEGIN
 			(SELECT MAX([date])	FROM Schedule	WHERE [group]=@group_id),
 			(SELECT [start_date] FROM Groups	WHERE group_id=@group_id)
 		);
+		(SELECT [start_date] FROM Groups	WHERE group_id=@group_id)
 	--END
 	(SELECT [start_date] FROM Groups	WHERE group_id=@group_id);
 	PRINT @date;

@@ -17,6 +17,7 @@ BEGIN
 		(SELECT MAX([date])	FROM Schedule	WHERE [group]=@group_id),
 		(SELECT [start_date] FROM Groups	WHERE group_id=@group_id)
 	);
+	
 	DECLARE @day		AS	SMALLINT	=	DATEPART(WEEKDAY, @date);
 	DECLARE @next_day	AS	SMALLINT	=	dbo.GetNextLearningDay(@group_name, @date);
 	DECLARE @interval	AS	SMALLINT	=	@next_day-@day;
