@@ -22,5 +22,9 @@ BEGIN
 	DECLARE @next_day	AS	SMALLINT	=	dbo.GetNextLearningDay(@group_name, @date);
 	DECLARE @interval	AS	SMALLINT	=	@next_day-@day;
 	IF @interval <= 0	SET @interval=7+@interval;
-	RETURN DATEADD(DAY, @interval, @date);
+	
+	DECLARE @next_date AS	DATE	=	DATEADD(DAY, @interval, @date);
+	IF (SELECT COUNT([date]) FROM DaysOFF WHERE [date] = @next_date) > 0 
+		SET @next_date = dbo.GetNextLearningDate(@group_name, @next_date);
+	RETURN @next_date;
 END
